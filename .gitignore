@@ -15,3 +15,6 @@ tools/repo.xml
 
 # apksigner v4 签名
 *.idsig
+
+# 签名目录
+.signing/
