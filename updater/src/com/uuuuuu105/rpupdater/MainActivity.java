@@ -1,4 +1,4 @@
-package com.uuuu105.rpupdater;
+package com.uuuuuu105.rpupdater;
 
 import android.app.Activity;
 import android.app.DownloadManager;
@@ -29,17 +29,17 @@ import java.net.URL;
 public class MainActivity extends Activity {
 
     private static final String PKG = "com.reverie.paint";
-    private static final String REPO_PAGE = "https://github.com/uuuu105/ReveriePaint-Mirror";
-    private static final String WEB_PAGE = "https://uuuu105.github.io/ReveriePaint-Mirror/";
+    private static final String REPO_PAGE = "https://github.com/uuuuuu105/ReveriePaint-Mirror";
+    private static final String WEB_PAGE = "https://uuuuuu105.github.io/ReveriePaint-Mirror/";
 
     private static final String[] VERSION_SOURCES = new String[]{
-            "https://cdn.jsdelivr.net/gh/uuuu105/ReveriePaint-Mirror@main/version.json",
-            "https://raw.githubusercontent.com/uuuu105/ReveriePaint-Mirror/main/version.json",
-            "https://gh-proxy.com/https://raw.githubusercontent.com/uuuu105/ReveriePaint-Mirror/main/version.json",
-            "https://ghfast.top/https://raw.githubusercontent.com/uuuu105/ReveriePaint-Mirror/main/version.json"
+            "https://cdn.jsdelivr.net/gh/uuuuuu105/ReveriePaint-Mirror@main/version.json",
+            "https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json",
+            "https://ghfast.top/https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json"
     };
     private static final String API_URL =
-            "https://api.github.com/repos/uuuu105/ReveriePaint-Mirror/releases/latest";
+            "https://api.github.com/repos/uuuuuu105/ReveriePaint-Mirror/releases/latest";
 
     private TextView tvAbi, tvInstalled, tvLatest, tvStatus, tvNotes;
     private Button btnCheck, btnDownload, btnRepo;

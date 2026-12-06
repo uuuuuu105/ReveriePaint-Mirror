@@ -20,7 +20,7 @@ import sys
 import urllib.request
 
 UPSTREAM = "LanRhyme/ReveriePaint"
-MIRROR = "uuuu105/ReveriePaint-Mirror"
+MIRROR = "uuuuuu105/ReveriePaint-Mirror"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 VERSION_JSON = os.path.join(ROOT, "version.json")

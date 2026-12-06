@@ -4,7 +4,7 @@
   "versionCode": 78,
   "published_at": "2026-12-04T17:29:47Z",
   "source": "https://github.com/LanRhyme/ReveriePaint",
-  "release_url": "https://github.com/uuuu105/ReveriePaint-Mirror/releases/tag/v1.12.2",
+  "release_url": "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/tag/v1.12.2",
   "upstream_release_url": "https://github.com/LanRhyme/ReveriePaint/releases/tag/v1.12.2",
   "notes": "新增渐变映射色卡（可导入 Krita / GIMP 渐变并导出）、界面全局圆角调节、快捷颜色记忆色；修复剪切蒙版失效、液化笔刷不动、倒计时输入误删图层、文字工具误触、模板与工程格式识别等问题。",
   "assets": {
@@ -14,9 +14,9 @@
       "sha256": "12977ca9330923cb83c60be8d3f394653e2afc3bf5c62341602c08fd7d4dc8c6",
       "urls": [
         "https://aka.doubaocdn.com/s/LzebApIfFR",
-        "https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk",
+        "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk",
         "https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk"
+        "https://gh-proxy.com/https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk"
       ]
     },
     "armeabi-v7a": {
@@ -25,9 +25,9 @@
       "sha256": "412e0a86af76edf3769ecb04f0cee48f04c1eacae6a7a954392dcb7b55e139de",
       "urls": [
         "https://aka.doubaocdn.com/s/Dm5gRl12oe",
-        "https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk",
+        "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk",
         "https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk"
+        "https://gh-proxy.com/https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk"
       ]
     }
   },
@@ -39,7 +39,7 @@
     "sha256": "a212ea5fe06f9aa612b1a6af7fe63ef5a0bb1fa3fd6aa724b63a2576e23d531f",
     "urls": [
       "https://aka.doubaocdn.com/s/bL0MVre25m",
-      "https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk"
+      "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk"
     ]
   }
 }

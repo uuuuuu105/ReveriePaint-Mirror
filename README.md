@@ -19,8 +19,8 @@
 
 | 安装包 | 适用设备 | 大小 | 下载 |
 | --- | --- | --- | --- |
-| `ReveriePaint-v1.12.2-arm64-v8a.apk` | 2017 年之后绝大多数手机 / 平板（64 位） | 121.8 MB | [CDN 直链](https://aka.doubaocdn.com/s/LzebApIfFR) · [GitHub](https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk) · [官方原链](https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk) |
-| `ReveriePaint-v1.12.2-armeabi-v7a.apk` | 32 位老设备、部分车机/平板 | 115.9 MB | [CDN 直链](https://aka.doubaocdn.com/s/Dm5gRl12oe) · [GitHub](https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk) · [官方原链](https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk) |
+| `ReveriePaint-v1.12.2-arm64-v8a.apk` | 2017 年之后绝大多数手机 / 平板（64 位） | 121.8 MB | [CDN 直链](https://aka.doubaocdn.com/s/LzebApIfFR) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk) · [官方原链](https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk) |
+| `ReveriePaint-v1.12.2-armeabi-v7a.apk` | 32 位老设备、部分车机/平板 | 115.9 MB | [CDN 直链](https://aka.doubaocdn.com/s/Dm5gRl12oe) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk) · [官方原链](https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk) |
 
 **完整性**：两个包与官方 Release 逐字节一致，sha256 见 [`version.json`](version.json)；签名仍是官方的 `CN=LanRhyme`，可以直接覆盖安装官方旧版。
 
@@ -41,7 +41,7 @@ adb shell getprop ro.product.cpu.abilist
 
 | 版本 | 大小 | 下载 |
 | --- | --- | --- |
-| `RPUpdater-v1.0.apk` | 25 KB | [CDN 直链](https://aka.doubaocdn.com/s/bL0MVre25m) · [GitHub](https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk) |
+| `RPUpdater-v1.0.apk` | 25 KB | [CDN 直链](https://aka.doubaocdn.com/s/bL0MVre25m) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk) |
 
 它做的事：
 
@@ -56,7 +56,7 @@ adb shell getprop ro.product.cpu.abilist
 
 ## 网页版
 
-<https://uuuu105.github.io/ReveriePaint-Mirror/>
+<https://uuuuuu105.github.io/ReveriePaint-Mirror/>
 
 打开就能看到最新版本、更新说明和两个架构的下载按钮，会根据浏览器提示的架构自动推荐一个。
 
