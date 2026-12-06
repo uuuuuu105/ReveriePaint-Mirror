@@ -12,3 +12,6 @@ tools/repo.xml
 # 签名文件（不要外传）
 *.keystore
 *.jks
+
+# apksigner v4 签名
+*.idsig
