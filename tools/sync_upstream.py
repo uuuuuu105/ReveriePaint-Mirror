@@ -21,6 +21,9 @@ import urllib.request
 
 UPSTREAM = "LanRhyme/ReveriePaint"
 MIRROR = "uuuuuu105/ReveriePaint-Mirror"
+# 豆包 CDN 上的 version.json 静态快照，换版后要重新上传并同步改这里和
+# updater/src/com/uuuuuu105/rpupdater/MainActivity.java 的 VERSION_SOURCES[0]
+DOUBAO_SNAPSHOT = "https://aka.doubaocdn.com/s/AITW2q0bHA"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 VERSION_JSON = os.path.join(ROOT, "version.json")
@@ -116,6 +119,8 @@ def main():
         f.write("\n")
     print("已更新 version.json ->", version)
     print("注意：versionCode 沿用旧值，若上游改了请手动填（aapt2 dump badging 可查）")
+    print("下一步：把新的 version.json 传到豆包 CDN，替换 MainActivity.VERSION_SOURCES[0] 与 README 里的快照地址")
+    print("当前豆包快照：", DOUBAO_SNAPSHOT)
 
     if "--upload" in sys.argv:
         if not TOKEN:

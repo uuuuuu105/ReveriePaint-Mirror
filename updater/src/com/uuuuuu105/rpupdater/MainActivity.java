@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private static final String WEB_PAGE = "https://uuuuuu105.github.io/ReveriePaint-Mirror/";
 
     private static final String[] VERSION_SOURCES = new String[]{
+            "https://aka.doubaocdn.com/s/AITW2q0bHA",
             "https://fastly.jsdelivr.net/gh/uuuuuu105/ReveriePaint-Mirror@main/version.json",
             "https://cdn.jsdelivr.net/gh/uuuuuu105/ReveriePaint-Mirror@main/version.json",
             "https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json",

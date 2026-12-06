@@ -41,18 +41,30 @@ adb shell getprop ro.product.cpu.abilist
 
 | 版本 | 大小 | 下载 |
 | --- | --- | --- |
-| `RPUpdater-v1.0.apk` | 25 KB | [CDN 直链](https://aka.doubaocdn.com/s/V2VUuwO621) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk) |
+| `RPUpdater-v1.0.apk` | 25 KB | [CDN 直链](https://aka.doubaocdn.com/s/3quSij0AxZ) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk) |
 
 它做的事：
 
 1. 读取本机 ABI，自动选 `arm64-v8a` / `armeabi-v7a`
-2. 并发请求 `jsDelivr / GitHub raw / Pages / 镜像代理` 多个源拉取 [`version.json`](version.json)，取版本号最高的那份（CDN 缓存滞后也不影响判断），全挂再退到 GitHub Releases API
+2. 并发请求 `豆包 CDN / jsDelivr / GitHub raw / Pages / 镜像代理` 多个源拉取 [`version.json`](version.json)，取版本号最高的那份（CDN 缓存滞后也不影响判断），全挂再退到 GitHub Releases API
 3. 读本机已安装的 `com.reverie.paint` 版本号，和仓库最新版做数值比对；同时单独问一次上游，镜像没跟上时直接提示
 4. 点「下载并安装」走系统 DownloadManager，下完自动调起安装器
 
 源码就在 [`updater/`](updater/)，`aapt2 + javac + d8 + apksigner` 手工编译，没有 Gradle，30 秒能重新出包。
 
 ---
+
+## 更新源顺序
+
+小工具并发请求下面 5 个源，解析成功后**取版本号最高的那份**，所以某个源被缓存拖旧也不会误判：
+
+1. 豆包 CDN 快照 `https://aka.doubaocdn.com/s/AITW2q0bHA`（国内最稳，发布时的静态副本，兜底用）
+2. `fastly.jsdelivr.net`（GitHub 内容 CDN）
+3. `raw.githubusercontent.com`
+4. GitHub Pages
+5. `gh-proxy.com` 代理
+
+全挂才退到 GitHub Releases API。换版时豆包快照要重新传一份，地址同步改 `updater/src/.../MainActivity.java` 里的 `VERSION_SOURCES[0]`。
 
 ## 网页版
 
