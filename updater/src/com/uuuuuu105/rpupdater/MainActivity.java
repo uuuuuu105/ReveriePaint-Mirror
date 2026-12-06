@@ -164,7 +164,7 @@ public class MainActivity extends Activity {
                 String lastError = "未知错误";
                 for (String url : VERSION_SOURCES) {
                     try {
-                        applyVersionJson(httpGet(url));
+                        applyVersionJson(httpGet(withBust(url)));
                         ok = true;
                         break;
                     } catch (Throwable t) {
@@ -196,6 +196,13 @@ public class MainActivity extends Activity {
                 });
             }
         }).start();
+    }
+
+    private static String withBust(String url) {
+        if (url.contains("jsdelivr") || url.contains("github.io")) {
+            return url + (url.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis();
+        }
+        return url;
     }
 
     private void applyVersionJson(String body) throws Exception {
