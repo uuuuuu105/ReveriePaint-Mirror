@@ -33,10 +33,11 @@ public class MainActivity extends Activity {
     private static final String WEB_PAGE = "https://uuuuuu105.github.io/ReveriePaint-Mirror/";
 
     private static final String[] VERSION_SOURCES = new String[]{
+            "https://fastly.jsdelivr.net/gh/uuuuuu105/ReveriePaint-Mirror@main/version.json",
             "https://cdn.jsdelivr.net/gh/uuuuuu105/ReveriePaint-Mirror@main/version.json",
             "https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json",
-            "https://gh-proxy.com/https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json",
-            "https://ghfast.top/https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json"
+            "https://uuuuuu105.github.io/ReveriePaint-Mirror/version.json",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/uuuuuu105/ReveriePaint-Mirror/main/version.json"
     };
     private static final String API_URL =
             "https://api.github.com/repos/uuuuuu105/ReveriePaint-Mirror/releases/latest";
