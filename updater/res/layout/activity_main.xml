@@ -167,6 +167,16 @@
             android:textSize="15sp" />
 
         <TextView
+            android:id="@+id/tv_upstream"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/warn"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/tv_notes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

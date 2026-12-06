@@ -41,8 +41,10 @@ public class MainActivity extends Activity {
     };
     private static final String API_URL =
             "https://api.github.com/repos/uuuuuu105/ReveriePaint-Mirror/releases/latest";
+    private static final String UPSTREAM_API =
+            "https://api.github.com/repos/LanRhyme/ReveriePaint/releases/latest";
 
-    private TextView tvAbi, tvInstalled, tvLatest, tvStatus, tvNotes;
+    private TextView tvAbi, tvInstalled, tvLatest, tvStatus, tvNotes, tvUpstream;
     private Button btnCheck, btnDownload, btnRepo;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -71,6 +73,7 @@ public class MainActivity extends Activity {
         tvLatest = (TextView) findViewById(R.id.tv_latest);
         tvStatus = (TextView) findViewById(R.id.tv_status);
         tvNotes = (TextView) findViewById(R.id.tv_notes);
+        tvUpstream = (TextView) findViewById(R.id.tv_upstream);
         btnCheck = (Button) findViewById(R.id.btn_check);
         btnDownload = (Button) findViewById(R.id.btn_download);
         btnRepo = (Button) findViewById(R.id.btn_repo);
@@ -185,6 +188,7 @@ public class MainActivity extends Activity {
                         btnCheck.setText(getString(R.string.btn_check));
                         if (success) {
                             renderLatest();
+                            checkUpstream();
                         } else {
                             setStatus("检查失败：" + err + "\n可点「打开仓库」手动查看。", "err");
                         }
@@ -240,6 +244,60 @@ public class MainActivity extends Activity {
             }
         }
         if (pickedUrl == null) throw new Exception("no apk asset");
+    }
+
+    private void checkUpstream() {
+        new Thread(new Runnable() {
+            public void run() {
+                String tag = null;
+                try {
+                    JSONObject o = new JSONObject(httpGet(UPSTREAM_API));
+                    tag = o.optString("tag_name", "");
+                } catch (Throwable ignored) {
+                }
+                final String t = tag;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (t == null || t.length() == 0) {
+                            tvUpstream.setVisibility(View.GONE);
+                            return;
+                        }
+                        String up = t.startsWith("v") ? t.substring(1) : t;
+                        if (latestVersion != null && compareVersion(up, latestVersion) > 0) {
+                            tvUpstream.setText("上游已发布 v" + up + "，本镜像还没同步。"
+                                    + "可先点「打开仓库」查看，或稍后再检查一次。");
+                            tvUpstream.setVisibility(View.VISIBLE);
+                        } else {
+                            tvUpstream.setVisibility(View.GONE);
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private static int compareVersion(String a, String b) {
+        int[] x = nums(a);
+        int[] y = nums(b);
+        for (int i = 0; i < 3; i++) {
+            if (x[i] != y[i]) return x[i] > y[i] ? 1 : -1;
+        }
+        return 0;
+    }
+
+    private static int[] nums(String v) {
+        int[] r = new int[]{0, 0, 0};
+        String[] parts = v.split("\\.");
+        for (int i = 0; i < parts.length && i < 3; i++) {
+            String d = parts[i].replaceAll("[^0-9]", "");
+            if (d.length() > 0) {
+                try {
+                    r[i] = Integer.parseInt(d);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return r;
     }
 
     private void renderLatest() {
