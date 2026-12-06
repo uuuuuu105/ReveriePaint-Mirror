@@ -46,8 +46,8 @@ adb shell getprop ro.product.cpu.abilist
 它做的事：
 
 1. 读取本机 ABI，自动选 `arm64-v8a` / `armeabi-v7a`
-2. 依次尝试 `jsDelivr → GitHub raw → 镜像代理` 拉取 [`version.json`](version.json)，全挂再退到 GitHub Releases API
-3. 读本机已安装的 `com.reverie.paint` 版本号，和仓库最新版做数值比对
+2. 并发请求 `jsDelivr / GitHub raw / Pages / 镜像代理` 多个源拉取 [`version.json`](version.json)，取版本号最高的那份（CDN 缓存滞后也不影响判断），全挂再退到 GitHub Releases API
+3. 读本机已安装的 `com.reverie.paint` 版本号，和仓库最新版做数值比对；同时单独问一次上游，镜像没跟上时直接提示
 4. 点「下载并安装」走系统 DownloadManager，下完自动调起安装器
 
 源码就在 [`updater/`](updater/)，`aapt2 + javac + d8 + apksigner` 手工编译，没有 Gradle，30 秒能重新出包。
