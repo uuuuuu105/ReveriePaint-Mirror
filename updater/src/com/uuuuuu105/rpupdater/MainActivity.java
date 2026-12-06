@@ -151,6 +151,15 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- check
 
+    private static class Ver {
+        String version;
+        long code;
+        String notes;
+        String name;
+        String url;
+        long size;
+    }
+
     private void checkUpdates() {
         if (checking) return;
         checking = true;
@@ -160,27 +169,66 @@ public class MainActivity extends Activity {
 
         new Thread(new Runnable() {
             public void run() {
+                final java.util.List<Ver> found =
+                        java.util.Collections.synchronizedList(new java.util.ArrayList<Ver>());
+                Thread[] workers = new Thread[VERSION_SOURCES.length];
+                for (int i = 0; i < VERSION_SOURCES.length; i++) {
+                    final String base = VERSION_SOURCES[i];
+                    workers[i] = new Thread(new Runnable() {
+                        public void run() {
+                            try {
+                                found.add(parseVersionJson(httpGet(withBust(base))));
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
+                    workers[i].start();
+                }
+                for (int i = 0; i < workers.length; i++) {
+                    try {
+                        workers[i].join(12000);
+                    } catch (InterruptedException ignored) {
+                    }
+                }
+
+                Ver best = null;
+                for (int i = 0; i < found.size(); i++) {
+                    Ver v = found.get(i);
+                    if (best == null) {
+                        best = v;
+                        continue;
+                    }
+                    int cmp = compareVersion(v.version, best.version);
+                    if (cmp > 0 || (cmp == 0 && v.code > best.code)) best = v;
+                }
+
                 boolean ok = false;
-                String lastError = "未知错误";
-                for (String url : VERSION_SOURCES) {
+                String err = "所有镜像源都连不上";
+                if (best != null) {
+                    latestVersion = best.version;
+                    latestCode = best.code;
+                    notes = best.notes;
+                    pickedName = best.name;
+                    pickedUrl = best.url;
+                    pickedSize = best.size;
+                    ok = true;
+                } else {
                     try {
-                        applyVersionJson(httpGet(withBust(url)));
+                        Ver viaApi = parseReleaseApi(httpGet(API_URL));
+                        latestVersion = viaApi.version;
+                        latestCode = viaApi.code;
+                        notes = viaApi.notes;
+                        pickedName = viaApi.name;
+                        pickedUrl = viaApi.url;
+                        pickedSize = viaApi.size;
                         ok = true;
-                        break;
                     } catch (Throwable t) {
-                        lastError = shortError(t);
+                        err = shortError(t);
                     }
                 }
-                if (!ok) {
-                    try {
-                        applyReleaseApi(httpGet(API_URL));
-                        ok = true;
-                    } catch (Throwable t) {
-                        lastError = shortError(t);
-                    }
-                }
+
                 final boolean success = ok;
-                final String err = lastError;
+                final String lastError = err;
                 runOnUiThread(new Runnable() {
                     public void run() {
                         checking = false;
@@ -190,7 +238,7 @@ public class MainActivity extends Activity {
                             renderLatest();
                             checkUpstream();
                         } else {
-                            setStatus("检查失败：" + err + "\n可点「打开仓库」手动查看。", "err");
+                            setStatus("检查失败：" + lastError + "\n可点「打开仓库」手动查看。", "err");
                         }
                     }
                 });
@@ -205,13 +253,13 @@ public class MainActivity extends Activity {
         return url;
     }
 
-    private void applyVersionJson(String body) throws Exception {
+    private Ver parseVersionJson(String body) throws Exception {
         JSONObject root = new JSONObject(body);
-        String v = root.optString("latest", "");
-        if (v.length() == 0) throw new Exception("no latest");
-        latestVersion = v;
-        latestCode = root.optLong("versionCode", 0);
-        notes = root.optString("notes", "");
+        Ver v = new Ver();
+        v.version = root.optString("latest", "");
+        if (v.version.length() == 0) throw new Exception("no latest");
+        v.code = root.optLong("versionCode", 0);
+        v.notes = root.optString("notes", "");
         JSONObject assets = root.optJSONObject("assets");
         JSONObject asset = null;
         if (assets != null) {
@@ -219,38 +267,37 @@ public class MainActivity extends Activity {
             if (asset == null) asset = assets.optJSONObject("arm64-v8a");
         }
         if (asset == null) throw new Exception("no asset for " + deviceAbi);
-        pickedName = asset.optString("name", null);
-        pickedSize = asset.optLong("size", 0);
+        v.name = asset.optString("name", null);
+        v.size = asset.optLong("size", 0);
         JSONArray urls = asset.optJSONArray("urls");
-        pickedUrl = null;
-        if (urls != null && urls.length() > 0) pickedUrl = urls.optString(0, null);
-        if (pickedUrl == null || pickedUrl.length() == 0) throw new Exception("no url");
+        if (urls != null && urls.length() > 0) v.url = urls.optString(0, null);
+        if (v.url == null || v.url.length() == 0) throw new Exception("no url");
+        return v;
     }
 
-    private void applyReleaseApi(String body) throws Exception {
+    private Ver parseReleaseApi(String body) throws Exception {
         JSONObject root = new JSONObject(body);
         String tag = root.optString("tag_name", "");
         if (tag.length() == 0) throw new Exception("no tag");
-        latestVersion = tag.startsWith("v") ? tag.substring(1) : tag;
-        latestCode = 0;
-        notes = root.optString("body", "");
+        Ver v = new Ver();
+        v.version = tag.startsWith("v") ? tag.substring(1) : tag;
+        v.code = 0;
+        v.notes = root.optString("body", "");
         JSONArray assets = root.optJSONArray("assets");
-        pickedName = null;
-        pickedUrl = null;
-        pickedSize = 0;
         if (assets != null) {
             for (int i = 0; i < assets.length(); i++) {
                 JSONObject a = assets.getJSONObject(i);
                 String name = a.optString("name", "");
                 if (name.endsWith("-" + deviceAbi + ".apk")) {
-                    pickedName = name;
-                    pickedUrl = a.optString("browser_download_url", null);
-                    pickedSize = a.optLong("size", 0);
+                    v.name = name;
+                    v.url = a.optString("browser_download_url", null);
+                    v.size = a.optLong("size", 0);
                     break;
                 }
             }
         }
-        if (pickedUrl == null) throw new Exception("no apk asset");
+        if (v.url == null) throw new Exception("no apk asset");
+        return v;
     }
 
     private void checkUpstream() {

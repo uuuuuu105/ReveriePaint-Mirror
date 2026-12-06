@@ -41,7 +41,7 @@ adb shell getprop ro.product.cpu.abilist
 
 | 版本 | 大小 | 下载 |
 | --- | --- | --- |
-| `RPUpdater-v1.0.apk` | 25 KB | [CDN 直链](https://aka.doubaocdn.com/s/eV97f3YiNx) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk) |
+| `RPUpdater-v1.0.apk` | 25 KB | [CDN 直链](https://aka.doubaocdn.com/s/V2VUuwO621) · [GitHub](https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/RPUpdater-v1.0.apk) |
 
 它做的事：
 
