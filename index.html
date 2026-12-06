@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ReveriePaint 镜像下载 · 更新检测</title>
+<meta name="description" content="ReveriePaint APK 国内镜像下载，arm64-v8a / armeabi-v7a 双架构直链，附更新检测小工具。" />
+<meta name="theme-color" content="#0F1115" />
+<style>
+  :root{
+    --bg:#0F1115; --card:#171A20; --stroke:#242A33; --text:#E7EAF0;
+    --dim:#93A0B2; --faint:#5C6675; --accent:#6F8FAF; --accent-2:#8FB0CC;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:36px 20px 56px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:999px;background:#1B2028;border:1px solid var(--stroke);
+    font-size:12px;color:var(--dim);letter-spacing:.02em;
+  }
+  .pill b{color:var(--accent-2);font-weight:600}
+  h1{font-size:28px;line-height:1.25;margin:16px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:13.5px;line-height:1.7;margin:0 0 6px}
+  .sub a{color:var(--accent-2);text-decoration:none}
+  .sub a:hover{text-decoration:underline}
+
+  .section-title{
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--faint);margin:34px 0 12px;
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:18px;
+    padding:18px;margin-bottom:12px;
+  }
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .arch{font-size:15.5px;font-weight:600}
+  .arch small{display:block;font-size:12px;font-weight:400;color:var(--dim);margin-top:4px}
+  .meta{font-size:12px;color:var(--faint);white-space:nowrap}
+  .tag{
+    display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;
+    background:rgba(111,143,175,.16);color:var(--accent-2);font-size:11px;font-weight:500;
+    vertical-align:middle;
+  }
+  .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  a.btn{
+    flex:1 1 130px;text-align:center;text-decoration:none;border-radius:12px;
+    padding:12px 14px;font-size:14px;font-weight:600;border:1px solid transparent;
+    transition:.15s ease;
+  }
+  a.primary{background:var(--accent);color:#0F1318}
+  a.primary:hover{background:var(--accent-2)}
+  a.ghost{background:#20262F;color:var(--text);border-color:var(--stroke)}
+  a.ghost:hover{background:#28303B}
+
+  .note{
+    border-radius:16px;border:1px solid var(--stroke);background:#14171C;
+    padding:14px 16px;font-size:12.5px;line-height:1.75;color:var(--dim);
+  }
+  .note b{color:var(--text);font-weight:600}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:#1C222B;border:1px solid var(--stroke);border-radius:6px;padding:2px 6px;color:#C6D2E0;
+  }
+  ul.log{margin:0;padding-left:18px;color:var(--dim);font-size:13px;line-height:1.9}
+  .foot{margin-top:40px;font-size:11.5px;color:var(--faint);line-height:1.8}
+  .foot a{color:var(--faint)}
+  .sk{display:inline-block;width:100%;height:14px;border-radius:6px;background:#1C222B}
+  @media (prefers-color-scheme:light){ /* 保持暗色，与 App 一致 */ }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="pill">非官方镜像 · 不改包 · <b id="verPill">v1.12.2</b></div>
+  <h1>ReveriePaint 下载</h1>
+  <p class="sub">
+    官方源 <a href="https://github.com/LanRhyme/ReveriePaint" target="_blank" rel="noopener">LanRhyme/ReveriePaint</a> 的原始 Release 镜像，签名与官方一致，
+    可直接覆盖安装。<br>国内线路：豆包 CDN；备用：本仓库 Release。
+  </p>
+
+  <div class="section-title">选择架构</div>
+
+  <div class="card" id="card-arm64">
+    <div class="row">
+      <div class="arch">arm64-v8a<small>64 位 · 2017 年后绝大多数手机 / 平板</small></div>
+      <div class="meta" id="size-arm64">121.8 MB</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="cdn-arm64" href="https://aka.doubaocdn.com/s/LzebApIfFR">CDN 高速下载</a>
+      <a class="btn ghost" id="gh-arm64" href="https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk">GitHub 原链</a>
+    </div>
+  </div>
+
+  <div class="card" id="card-armv7">
+    <div class="row">
+      <div class="arch">armeabi-v7a<small>32 位 · 老设备 / 部分车机平板</small></div>
+      <div class="meta" id="size-armv7">115.9 MB</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="cdn-armv7" href="https://aka.doubaocdn.com/s/Dm5gRl12oe">CDN 高速下载</a>
+      <a class="btn ghost" id="gh-armv7" href="https://github.com/uuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk">GitHub 原链</a>
+    </div>
+  </div>
+
+  <div class="note" id="detectNote">
+    正在判断本机架构…（浏览器不一定能读到，读不到就按 64 位选，装不上再换 32 位）
+  </div>
+
+  <div class="section-title">更新检测小工具</div>
+  <div class="card">
+    <div class="row">
+      <div class="arch">RP 更新检测 v1.0<small>25 KB · 自动选架构 · 比对版本 · 一键下载安装</small></div>
+      <div class="meta">自签</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://aka.doubaocdn.com/s/bL0MVre25m">下载小工具</a>
+      <a class="btn ghost" href="https://github.com/uuuu105/ReveriePaint-Mirror/tree/main/updater" target="_blank" rel="noopener">源码</a>
+    </div>
+  </div>
+
+  <div class="section-title">本次更新</div>
+  <div class="card">
+    <ul class="log" id="logList">
+      <li>新增渐变映射色卡，可导入 Krita / GIMP 渐变并导出</li>
+      <li>界面全局圆角调节，面板 / 卡片 / 弹窗统一跟随</li>
+      <li>快捷颜色面板支持记忆常用颜色</li>
+      <li>修复剪切蒙版失效、液化笔刷不动、文字工具误触、模板格式识别等问题</li>
+    </ul>
+    <div class="actions" style="margin-top:14px">
+      <a class="btn ghost" id="releaseLink" href="https://github.com/LanRhyme/ReveriePaint/releases/tag/v1.12.2" target="_blank" rel="noopener">查看完整更新日志</a>
+    </div>
+  </div>
+
+  <p class="foot">
+    ReveriePaint © LanRhyme，GPL-3.0。本站仅作分发镜像，APK 与官方 Release 逐字节一致（sha256 见 version.json），不做任何修改。<br>
+    仓库：<a href="https://github.com/uuuu105/ReveriePaint-Mirror" target="_blank" rel="noopener">uuuu105/ReveriePaint-Mirror</a>
+  </p>
+</div>
+
+<script>
+(function(){
+  var recommended = null;
+
+  function mark(abi){
+    var card = document.getElementById(abi === 'armv7' ? 'card-armv7' : 'card-arm64');
+    if(!card) return;
+    var arch = card.querySelector('.arch');
+    if(arch && !arch.querySelector('.tag')){
+      var t = document.createElement('span');
+      t.className = 'tag'; t.textContent = '推荐';
+      arch.appendChild(t);
+    }
+    card.style.borderColor = 'rgba(111,143,175,.55)';
+  }
+
+  function applyAbi(arch, bitness){
+    if(!arch) return;
+    if(String(arch).indexOf('arm') === -1) return;
+    if(String(bitness) === '64'){ recommended = 'arm64'; mark('arm64'); }
+    else if(String(bitness) === '32'){ recommended = 'armv7'; mark('armv7'); }
+    var note = document.getElementById('detectNote');
+    if(note){
+      note.innerHTML = '本机报告：<b>' + arch + ' / ' + bitness + ' 位</b>，已' +
+        (recommended === 'armv7' ? '推荐 32 位包' : '推荐 64 位包') +
+        '。APK 未做修改，签名与官方一致（<b>CN=LanRhyme</b>），可直接覆盖安装官方旧版。';
+    }
+  }
+
+  if(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){
+    navigator.userAgentData.getHighEntropyValues(['architecture','bitness'])
+      .then(function(v){ applyAbi(v.architecture, v.bitness); })
+      .catch(function(){});
+  }
+
+  function mb(n){ return (n/1048576).toFixed(1) + ' MB'; }
+
+  fetch('version.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(v){
+      if(v.latest) document.getElementById('verPill').textContent = 'v' + v.latest;
+      var a = v.assets || {};
+      if(a['arm64-v8a']){
+        document.getElementById('size-arm64').textContent = mb(a['arm64-v8a'].size);
+        var u = a['arm64-v8a'].urls || [];
+        if(u[0]) document.getElementById('cdn-arm64').href = u[0];
+        if(u[1]) document.getElementById('gh-arm64').href = u[1];
+      }
+      if(a['armeabi-v7a']){
+        document.getElementById('size-armv7').textContent = mb(a['armeabi-v7a'].size);
+        var u2 = a['armeabi-v7a'].urls || [];
+        if(u2[0]) document.getElementById('cdn-armv7').href = u2[0];
+        if(u2[1]) document.getElementById('gh-armv7').href = u2[1];
+      }
+      if(v.upstream_release_url) document.getElementById('releaseLink').href = v.upstream_release_url;
+      if(v.notes){
+        var li = document.createElement('li');
+        li.textContent = v.notes;
+        var list = document.getElementById('logList');
+        list.innerHTML = ''; list.appendChild(li);
+      }
+    })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

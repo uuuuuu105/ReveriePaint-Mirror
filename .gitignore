@@ -1,0 +1,14 @@
+# 大文件只进 Release，不进仓库（GitHub 单文件上限 100 MB）
+assets/*.apk
+updater/*.apk
+updater/build/
+
+# 本地构建工具
+tools/android-14/
+tools/android-34/
+tools/*.zip
+tools/repo.xml
+
+# 签名文件（不要外传）
+*.keystore
+*.jks

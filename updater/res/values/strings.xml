@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RP 更新检测</string>
+    <string name="title">ReveriePaint 更新检测</string>
+    <string name="subtitle">镜像源：uuuu105/ReveriePaint-Mirror</string>
+    <string name="label_abi">设备架构</string>
+    <string name="label_installed">已安装版本</string>
+    <string name="label_latest">仓库最新版</string>
+    <string name="btn_check">检查更新</string>
+    <string name="btn_download">下载并安装</string>
+    <string name="btn_repo">打开仓库</string>
+</resources>
