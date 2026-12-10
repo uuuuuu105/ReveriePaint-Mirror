@@ -1,33 +1,29 @@
 {
   "package": "com.reverie.paint",
-  "latest": "1.12.2",
-  "versionCode": 78,
-  "published_at": "2026-12-04T17:29:47Z",
+  "latest": "1.12.4",
+  "versionCode": 80,
+  "published_at": "2026-12-09T10:55:52Z",
   "source": "https://github.com/LanRhyme/ReveriePaint",
-  "release_url": "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/tag/v1.12.2",
-  "upstream_release_url": "https://github.com/LanRhyme/ReveriePaint/releases/tag/v1.12.2",
-  "notes": "新增渐变映射色卡（可导入 Krita / GIMP 渐变并导出）、界面全局圆角调节、快捷颜色记忆色；修复剪切蒙版失效、液化笔刷不动、倒计时输入误删图层、文字工具误触、模板与工程格式识别等问题。",
+  "release_url": "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/tag/v1.12.4",
+  "upstream_release_url": "https://github.com/LanRhyme/ReveriePaint/releases/tag/v1.12.4",
+  "notes": "设置页新增关键词与拼音搜索、结果高亮跳转，并拆出「界面与布局」「隐私与高级」两个子页；本地备份与 WebDAV 同步补全自定义字体、参考图元数据、3D 模型、笔刷修改与缩略图、壁纸图标、画布预设、创作统计、自动保存历史、S Pen 隔空操作与延时摄影，支持跨设备合并与完整性校验；取色环默认改为居中样式并新增样式与偏移设置；视图显示新增画布缩放/旋转提示开关；修复悬浮面板、固定面板与工具栏在横竖屏切换和分屏后漂移、错位的问题。",
   "assets": {
     "arm64-v8a": {
-      "name": "ReveriePaint-v1.12.2-arm64-v8a.apk",
-      "size": 127744572,
-      "sha256": "12977ca9330923cb83c60be8d3f394653e2afc3bf5c62341602c08fd7d4dc8c6",
+      "name": "ReveriePaint-v1.12.4-arm64-v8a.apk",
+      "size": 128157775,
+      "sha256": "9ba4572ce24ba04c2a6d84a38c454365f5e2625cd0f00a188af802f6b52025ab",
       "urls": [
-        "https://aka.doubaocdn.com/s/LzebApIfFR",
-        "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk",
-        "https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-arm64-v8a.apk"
+        "https://aka.doubaocdn.com/s/04VVrQTvrc",
+        "https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.4/ReveriePaint-v1.12.4-arm64-v8a.apk"
       ]
     },
     "armeabi-v7a": {
-      "name": "ReveriePaint-v1.12.2-armeabi-v7a.apk",
-      "size": 121534990,
-      "sha256": "412e0a86af76edf3769ecb04f0cee48f04c1eacae6a7a954392dcb7b55e139de",
+      "name": "ReveriePaint-v1.12.4-armeabi-v7a.apk",
+      "size": 121948092,
+      "sha256": "64ab5dfaedf9398fb94b7a923acfe7190945fa1c34f41e436e250f177da049b7",
       "urls": [
-        "https://aka.doubaocdn.com/s/Dm5gRl12oe",
-        "https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk",
-        "https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/uuuuuu105/ReveriePaint-Mirror/releases/download/v1.12.2/ReveriePaint-v1.12.2-armeabi-v7a.apk"
+        "https://aka.doubaocdn.com/s/9vND6ZPiMA",
+        "https://github.com/LanRhyme/ReveriePaint/releases/download/v1.12.4/ReveriePaint-v1.12.4-armeabi-v7a.apk"
       ]
     }
   },

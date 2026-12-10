@@ -23,7 +23,7 @@ UPSTREAM = "LanRhyme/ReveriePaint"
 MIRROR = "uuuuuu105/ReveriePaint-Mirror"
 # 豆包 CDN 上的 version.json 静态快照，换版后要重新上传并同步改这里和
 # updater/src/com/uuuuuu105/rpupdater/MainActivity.java 的 VERSION_SOURCES[0]
-DOUBAO_SNAPSHOT = "https://aka.doubaocdn.com/s/AITW2q0bHA"
+DOUBAO_SNAPSHOT = "https://aka.doubaocdn.com/s/sIK4gKc24U"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 VERSION_JSON = os.path.join(ROOT, "version.json")
